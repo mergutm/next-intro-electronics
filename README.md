@@ -268,7 +268,8 @@ interface CategoryPageProps {
   };
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
+// recordar async await
+export default  function CategoryPage({ params }: CategoryPageProps) {
   const { category } = params;
 
   const filteredArticles = electronics.filter(
@@ -311,22 +312,91 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 ```
 ## Implementación de la página /app/electronics/[category]/[slug]/page.tsx
 
-Ejemplo:
+Ejemplo de uso de rutas dinámicas:
 ```
 /electronics/televisions/television-led-50
 ```
 
 ```ts
+import { electronics } from "@/data/electronics";
+import Link from "next/link";
 
+interface ArticleDetailPageProps {
+  params: {
+    category: string;
+    slug: string;
+  };
+}
 
+export default async function ArticleDetailPage({
+  params,
+}: ArticleDetailPageProps) {
+  const { category, slug } = await params;
+
+  const article = electronics.find(
+    (item) =>
+      item.category === category && item.slug === slug
+  );
+
+  if (!article) {
+    return (
+      <p className="text-gray-600">
+        Artículo no encontrado.
+      </p>
+    );
+  }
+
+  return (
+    <article className="rounded-lg p-6 shadow-sm">
+      <h1 className="text-2xl font-semibold mb-4">
+        {article.name}
+      </h1>
+
+      <p className="text-gray-700 mb-4">
+        {article.description}
+      </p>
+
+      <h2 className="text-lg font-medium mb-2">
+        Características
+      </h2>
+
+      <ul className="list-disc list-inside text-gray-700 mb-6">
+        {article.features.map((feature, index) => (
+          <li key={index}>{feature}</li>
+        ))}
+      </ul>
+
+      <Link
+        href={`/electronics/${category}`}
+        className="text-blue-600 hover:underline text-sm"
+      >
+        Volver a la categoría
+      </Link>
+    </article>
+  );
+}
 ```
 
 
+###  ¿Qué hace find en JavaScript?
 
-
+El método find pertenece a los arreglos y tiene como propósito:
+* Recorrer secuencialmente los elementos de un arreglo.
+* Evaluar una condición lógica sobre cada elemento.
+* Retornar el primer elemento que cumpla dicha condición.
+* Finalizar la búsqueda inmediatamente al encontrar coincidencia.
+* Retornar undefined si ningún elemento cumple la condición.
 
 ```ts
+electronics.find(
+  (item) =>
+    item.category === category && item.slug === slug
+);
 
+Con este código, se busca:
+* Un único artículo.
+* Que pertenezca a una categoría específica.
+* Que tenga un identificador único (slug).
 
 ```
 

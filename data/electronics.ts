@@ -1,80 +1,193 @@
 
 export interface ElectronicArticle {
-    id: number;
-    name: string;
-    category: string;
-    slug: string;
-    description: string;
-    features: string[];
-    image: string;
-  }
+  id: number;
+  name: string;
+  category: string;
+  slug: string;
+  description: string;
+  features: string[];
+  image: string;
+}
 
-  
-  export const electronics: ElectronicArticle[] = [
+export const electronics: ElectronicArticle[] = [
+  {
+    id: 1,
+    name: "Smart TV 4K 55 pulgadas",
+    category: "televisions",
+    slug: "smart-tv-4k-55",
+    description: "Disfruta de tus películas y series con la mejor calidad de imagen.",
+    features: ["Resolución 4K UHD", "HDR10+", "Dolby Atmos", "Sistema operativo Tizen"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 6,
+    name: "LED TV 32 pulgadas HD",
+    category: "televisions",
+    slug: "led-tv-32-hd",
+    description: "Ideal para habitaciones pequeñas o como segundo televisor.",
+    features: ["Resolución HD", "Modo Juego", "Conectividad HDMI y USB"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 7,
+    name: "OLED TV 65 pulgadas Curvo",
+    category: "televisions",
+    slug: "oled-tv-65-curvo",
+    description: "Experiencia inmersiva con negros puros y colores vibrantes.",
+    features: ["Panel OLED 4K", "Diseño curvo", "Sonido envolvente", "ThinQ AI"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 8,
+    name: "QLED Gaming TV 49 pulgadas",
+    category: "televisions",
+    slug: "qled-gaming-tv-49",
+    description: "Optimizado para gaming con baja latencia y alta frecuencia de actualización.",
+    features: ["Tecnología QLED", "144Hz de refresco", "AMD FreeSync Premium Pro", "Modo Ultra Gran Angular"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 2,
+    name: "Laptop Gamer 15.6 pulgadas",
+    category: "computers",
+    slug: "laptop-gamer-15",
+    description: "Potencia y rendimiento para los juegos más exigentes.",
+    features: ["Procesador Intel Core i7", "16GB RAM DDR4", "Tarjeta gráfica NVIDIA RTX 3060", "Pantalla 144Hz"],
+    image: "/placeholder.svg",
+  },
     {
-      id: 1,
-      name: "Televisión LED 50\"",
-      category: "televisions",
-      slug: "television-led-50",
-      description: "Televisión LED de 50 pulgadas con resolución 4K.",
-      features: [
-        "Resolución 4K",
-        "Smart TV",
-        "Conectividad HDMI y USB"
-      ],
-      image: "/images/electronics/tv.png"
-    },
+    id: 9,
+    name: "Ultrabook 13 pulgadas 2-en-1",
+    category: "computers",
+    slug: "ultrabook-13-2-en-1",
+    description: "Versatilidad y portabilidad para el trabajo y el entretenimiento.",
+    features: ["Pantalla táctil giratoria 360°", "Intel Core i5", "8GB RAM", "512GB SSD"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 10,
+    name: "PC de Escritorio All-in-One",
+    category: "computers",
+    slug: "pc-escritorio-all-in-one",
+    description: "Diseño elegante y minimalista con todo integrado en la pantalla.",
+    features: ["Pantalla 27 pulgadas 4K", "Procesador AMD Ryzen 7", "16GB RAM", "1TB SSD + 2TB HDD"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 11,
+    name: "Chromebook 11 pulgadas",
+    category: "computers",
+    slug: "chromebook-11",
+    description: "Ligera, rápida y segura, ideal para estudiantes y navegación web.",
+    features: ["Sistema operativo ChromeOS", "Batería de larga duración", "Arranque en segundos", "Diseño resistente"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 3,
+    name: "Ventilador de Torre Silencioso",
+    category: "fans",
+    slug: "ventilador-torre-silencioso",
+    description: "Mantén tu espacio fresco sin ruidos molestos.",
+    features: ["3 velocidades", "Función de oscilación", "Temporizador programable", "Control remoto"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 12,
+    name: "Ventilador de Pedestal 16 pulgadas",
+    category: "fans",
+    slug: "ventilador-pedestal-16",
+    description: "Flujo de aire potente para habitaciones grandes.",
+    features: ["Altura ajustable", "Cabezal inclinable", "Base estable", "Operación silenciosa"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 13,
+    name: "Ventilador de Techo con Luz",
+    category: "fans",
+    slug: "ventilador-techo-luz",
+    description: "Iluminación y frescura en un solo dispositivo.",
+    features: ["Lámpara LED integrada", "Aspas reversibles", "Motor silencioso", "Cadena de control"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 14,
+    name: "Mini Ventilador USB Portátil",
+    category: "fans",
+    slug: "mini-ventilador-usb",
+    description: "Lleva la frescura contigo a donde vayas.",
+    features: ["Alimentación por USB", "Diseño compacto y ligero", "Múltiples velocidades", "Bajo consumo de energía"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 4,
+    name: "Monitor Curvo 27 pulgadas",
+    category: "screens",
+    slug: "monitor-curvo-27",
+    description: "Sumérgete en tus juegos y contenido multimedia.",
+    features: ["Resolución QHD (2560x1440)", "Tasa de refresco de 165Hz", "1ms de tiempo de respuesta", "Tecnología AMD FreeSync"],
+    image: "/placeholder.svg",
+  },
     {
-      id: 2,
-      name: "Laptop de Escritorio",
-      category: "computers",
-      slug: "laptop-escritorio",
-      description: "Computadora portátil para uso académico y profesional.",
-      features: [
-        "Procesador multinúcleo",
-        "16 GB RAM",
-        "SSD 512 GB"
-      ],
-      image: "/images/electronics/computer.png"
-    },
-    {
-      id: 3,
-      name: "Ventilador de Torre",
-      category: "fans",
-      slug: "ventilador-torre",
-      description: "Ventilador silencioso con múltiples velocidades.",
-      features: [
-        "Oscilación automática",
-        "Bajo consumo energético",
-        "Control remoto"
-      ],
-      image: "/images/electronics/fan.png"
-    },
-    {
-      id: 4,
-      name: "Monitor 27\"",
-      category: "screens",
-      slug: "monitor-27",
-      description: "Monitor de alta resolución para diseño y programación.",
-      features: [
-        "Resolución QHD",
-        "Panel IPS",
-        "Frecuencia 144 Hz"
-      ],
-      image: "/images/electronics/screen.png"
-    },
-    {
-      id: 5,
-      name: "Teléfono Inteligente",
-      category: "phones",
-      slug: "telefono-inteligente",
-      description: "Smartphone de gama media con alto rendimiento.",
-      features: [
-        "Pantalla AMOLED",
-        "Cámara múltiple",
-        "Conectividad 5G"
-      ],
-      image: "/images/electronics/phone.png"
-    }
-  ];
-  
+    id: 15,
+    name: "Monitor Ultrawide 34 pulgadas",
+    category: "screens",
+    slug: "monitor-ultrawide-34",
+    description: "Maximiza tu productividad con un espacio de trabajo ampliado.",
+    features: ["Relación de aspecto 21:9", "Resolución WQHD", "Modo Picture-by-Picture", "Diseño sin bordes"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 16,
+    name: "Monitor Portátil 15.6 pulgadas",
+    category: "screens",
+    slug: "monitor-portatil-15-6",
+    description: "Expande tu pantalla en cualquier lugar con este monitor ligero.",
+    features: ["Conexión USB-C y HDMI", "Panel IPS Full HD", "Funda protectora que sirve como soporte", "Altavoces integrados"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 17,
+    name: "Pantalla Táctil para Punto de Venta",
+    category: "screens",
+    slug: "pantalla-tactil-pos",
+    description: "Ideal para negocios, restaurantes y tiendas.",
+    features: ["Tecnología táctil resistiva", "Base robusta", "Compatibilidad con sistemas POS", "Múltiples puertos de conexión"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 5,
+    name: "Smartphone 6.7 pulgadas",
+    category: "phones",
+    slug: "smartphone-6-7",
+    description: "La última tecnología en la palma de tu mano.",
+    features: ["Pantalla Super Retina XDR", "Chip A16 Bionic", "Sistema de cámaras Pro", "Conectividad 5G"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 18,
+    name: "Teléfono Plegable 7.6 pulgadas",
+    category: "phones",
+    slug: "telefono-plegable-7-6",
+    description: "Un smartphone que se convierte en tablet.",
+    features: ["Pantalla principal plegable Dynamic AMOLED 2X", "Modo Flex", "Multitarea avanzada", "Resistencia al agua IPX8"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 19,
+    name: "Smartphone para Fotografía",
+    category: "phones",
+    slug: "smartphone-fotografia",
+    description: "Captura fotos y videos de calidad profesional.",
+    features: ["Cámara principal de 108MP", "Zoom óptico 10x", "Grabación de video 8K", "Software de edición avanzado"],
+    image: "/placeholder.svg",
+  },
+  {
+    id: 20,
+    name: "Teléfono Básico para Mayores",
+    category: "phones",
+    slug: "telefono-basico-mayores",
+    description: "Fácil de usar, con teclas grandes y funciones esenciales.",
+    features: ["Teclas grandes y pantalla clara", "Botón de emergencia SOS", "Radio FM sin auriculares", "Batería de larga duración"],
+    image: "/placeholder.svg",
+  }
+];

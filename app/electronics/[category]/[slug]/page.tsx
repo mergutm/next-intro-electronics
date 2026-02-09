@@ -8,10 +8,10 @@ interface ArticleDetailPageProps {
   };
 }
 
-export default function ArticleDetailPage({
+export default async function ArticleDetailPage({
   params,
 }: ArticleDetailPageProps) {
-  const { category, slug } = params;
+  const { category, slug } = await params;
 
   const article = electronics.find(
     (item) =>
@@ -27,7 +27,7 @@ export default function ArticleDetailPage({
   }
 
   return (
-    <article className="bg-white rounded-lg p-6 shadow-sm">
+    <article className="rounded-lg p-6 shadow-sm">
       <h1 className="text-2xl font-semibold mb-4">
         {article.name}
       </h1>
