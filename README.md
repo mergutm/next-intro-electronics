@@ -378,9 +378,9 @@ export default async function ArticleDetailPage({
 ```
 
 
-###  ¿Qué hace find en JavaScript?
+### find
 
-El método find pertenece a los arreglos y tiene como propósito:
+El método **find** pertenece a los arreglos y tiene como propósito:
 * Recorrer secuencialmente los elementos de un arreglo.
 * Evaluar una condición lógica sobre cada elemento.
 * Retornar el primer elemento que cumpla dicha condición.
@@ -400,15 +400,31 @@ Con este código, se busca:
 
 ```
 
+* Al tener la variable result
 
 ```ts
-
-
+const result = electronics.find(
+  (item) => item.category === "phones"
+);
 ```
 
+* Retorna un solo objeto correspondiente al primer teléfono encontrado.
+* Ignorar cualquier otro elemento posterior.
+* Retorna undefined si no se encuentra ningún elemento que cumpla la condición.
+
+
+### búsqueda usando find con múltiples criterios 
 
 ```ts
-
-
+const result = electronics.find(
+  (item) =>
+    item.category === "televisions" &&
+    item.slug === "television-led-50"
+);
 ```
+
+* Evaluar cada elemento del arreglo.
+* Verificar ambas condiciones mediante el operador lógico &&.
+* Retornar un único artículo, adecuado para una vista de detalle.
+
 
